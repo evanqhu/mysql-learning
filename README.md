@@ -12,4 +12,6 @@ python3 -m http.server 8000
 
 生产地址：<https://mysql.evanqhu.me>
 
+Pages 地址：<https://mysql-learning-git.pages.dev>
+
 站点通过 GitHub `main` 分支自动部署到 Cloudflare Pages。
