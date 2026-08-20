@@ -7,11 +7,12 @@
   <meta name="theme-color" content="#071018" />
   <title>MySQL Query Lab · 让每一条 SQL 都有依据</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="course.css" />
 </head>
 <body>
   <aside>
     <a class="brand" href="#top"><span class="mark">M</span><span><b>Query Lab</b><small>MYSQL LEARNING SYSTEM</small></span></a>
-    <nav><p>COURSE MAP</p><a class="active" href="#top"><i>01</i>查询的一生</a><a href="#playground"><i>02</i>SQL 实验台</a><a href="#index-lab"><i>03</i>索引推演器</a><a href="#lessons"><i>04</i>学习路径</a></nav>
+    <nav><p>COURSE MAP</p><a class="active" href="#top"><i>01</i>查询的一生</a><a href="#playground"><i>02</i>SQL 实验台</a><a href="#index-lab"><i>03</i>索引推演器</a><a href="#lessons"><i>04</i>能力地图</a><a href="#course"><i>05</i>12 节完整课程</a></nav>
     <div class="side-progress"><div><span>学习进度</span><b id="progressText">0%</b></div><em><i id="progressBar"></i></em><small>数据仅保存在当前浏览器</small></div>
   </aside>
   <main id="top">
@@ -57,8 +58,15 @@
         <article><span>MODULE 04</span><b>04</b><h3>事务与并发</h3><p>理解隔离级别、锁和一致性之间的取舍。</p><ul><li>ACID</li><li>MVCC 与锁</li><li>死锁诊断</li></ul><button data-task="transaction">完成模块</button></article>
       </div>
     </section>
+    <section id="course" class="section course-catalog">
+      <div class="section-head"><div><span>05 / FULL COURSE</span><h2>12 节课，用证据理解数据库</h2></div><p>从建模和查询，到索引、EXPLAIN、事务锁与慢查询实战，每一节都能运行和验收。</p></div>
+      <div class="course-summary"><b id="courseDone">0 / 12</b><span>已完成课节</span><i><em id="courseProgress"></em></i></div>
+      <div class="course-list" id="courseCatalog"></div>
+    </section>
     <footer><b>MySQL Query Lab</b><span>Query with intent. Optimize with evidence.</span><a href="#top">BACK TO TOP ↑</a></footer>
   </main>
+  <section class="lesson-view" id="lessonView" aria-hidden="true"></section>
   <script src="app.js"></script>
+  <script src="course.js"></script>
 </body>
 </html>
