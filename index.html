@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="通过查询执行计划与索引实验，从零掌握 MySQL。" />
+  <meta name="theme-color" content="#071018" />
+  <title>MySQL Query Lab · 让每一条 SQL 都有依据</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside>
+    <a class="brand" href="#top"><span class="mark">M</span><span><b>Query Lab</b><small>MYSQL LEARNING SYSTEM</small></span></a>
+    <nav><p>COURSE MAP</p><a class="active" href="#top"><i>01</i>查询的一生</a><a href="#playground"><i>02</i>SQL 实验台</a><a href="#index-lab"><i>03</i>索引推演器</a><a href="#lessons"><i>04</i>学习路径</a></nav>
+    <div class="side-progress"><div><span>学习进度</span><b id="progressText">0%</b></div><em><i id="progressBar"></i></em><small>数据仅保存在当前浏览器</small></div>
+  </aside>
+  <main id="top">
+    <header><span class="db-state"><i></i> DATABASE CONNECTED</span><button id="resetProgress">RESET PROGRESS</button></header>
+    <section class="hero">
+      <div class="hero-copy"><span class="kicker">MYSQL / INTERACTIVE QUERY LAB</span><h1>写出 SQL，<br><em>也看见它如何执行。</em></h1><p>不止学语法。用执行计划、索引结构和真实业务问题，理解数据库为什么快、为什么慢，以及该如何判断。</p><div class="actions"><a href="#playground">运行第一条查询 <b>→</b></a><a href="#lessons">浏览课程</a></div></div>
+      <div class="query-card">
+        <div class="query-top"><span>live_query.sql</span><b>● EXECUTED</b></div>
+        <pre><span>SELECT</span> u.name, <span>COUNT</span>(o.id) orders
+<span>FROM</span> users u
+<span>LEFT JOIN</span> orders o <span>ON</span> o.user_id = u.id
+<span>WHERE</span> u.status = <i>'active'</i>
+<span>GROUP BY</span> u.id
+<span>ORDER BY</span> orders <span>DESC</span>;</pre>
+        <div class="metrics"><div><small>ROWS SCANNED</small><b>1,248</b></div><div><small>EXECUTION</small><b>12.4 ms</b></div><div><small>INDEX</small><b class="cyan">idx_status</b></div></div>
+      </div>
+      <div class="scroll-note">SCROLL TO EXPLORE <i>↓</i></div>
+    </section>
+
+    <section id="playground" class="section">
+      <div class="section-head"><div><span>02 / QUERY PLAYGROUND</span><h2>SQL 实验台</h2></div><p>选择任务，运行查询，并阅读数据库给出的执行证据。</p></div>
+      <div class="task-pills"><button class="active" data-query="filter">筛选活跃用户</button><button data-query="join">关联订单</button><button data-query="aggregate">统计销售额</button><button data-query="slow">发现慢查询</button></div>
+      <div class="console">
+        <div class="editor"><div class="console-title"><span>QUERY EDITOR</span><button id="copySql">COPY SQL</button></div><div class="editor-body"><div class="lines">1<br>2<br>3<br>4<br>5</div><textarea id="sqlEditor" spellcheck="false" aria-label="SQL 编辑器"></textarea></div><button class="run" id="runQuery"><span>▶</span> RUN QUERY <kbd>⌘ ↵</kbd></button></div>
+        <div class="plan"><div class="console-title"><span>EXECUTION PLAN</span><b id="planState">READY</b></div><div class="plan-flow" id="planFlow"></div><div class="plan-summary" id="planSummary"></div></div>
+      </div>
+    </section>
+
+    <section id="index-lab" class="section index-section">
+      <div class="section-head"><div><span>03 / INDEX VISUALIZER</span><h2>索引不是魔法，是捷径</h2></div><p>拖动数据规模，比较全表扫描与 B+Tree 索引访问的成本变化。</p></div>
+      <div class="index-grid">
+        <div class="controls"><label>表数据量 <b id="rowCount">100,000 行</b></label><input id="rowSlider" type="range" min="3" max="7" value="5" step="1"><div class="scale"><span>1K</span><span>10M</span></div><div class="toggle-row"><div><b>启用 status 索引</b><small>CREATE INDEX idx_status ON users(status)</small></div><label class="switch"><input type="checkbox" id="indexToggle"><span></span></label></div><div class="tip" id="indexTip"><i>i</i><p>当前需要逐行检查整张表。启用索引后，MySQL 可直接定位满足条件的记录范围。</p></div></div>
+        <div class="comparison"><div class="cost-card scan"><span>FULL TABLE SCAN</span><strong id="scanCost">100,000</strong><small>预计检查行数</small><em><i id="scanBar"></i></em></div><div class="versus">VS</div><div class="cost-card indexed"><span>INDEX RANGE SCAN</span><strong id="indexCost">—</strong><small>预计检查行数</small><em><i id="indexBar"></i></em></div></div>
+      </div>
+    </section>
+
+    <section id="lessons" class="section">
+      <div class="section-head"><div><span>04 / LEARNING TRACK</span><h2>建立数据库直觉</h2></div><p>从表结构到并发控制，把零散语法连成一套判断系统。</p></div>
+      <div class="lessons">
+        <article><span>MODULE 01</span><b>01</b><h3>数据建模</h3><p>用类型、约束与范式建立可靠的数据边界。</p><ul><li>数据类型与 NULL</li><li>主键和外键</li><li>范式与反范式</li></ul><button data-task="model">完成模块</button></article>
+        <article><span>MODULE 02</span><b>02</b><h3>查询思维</h3><p>从结果集合出发，组合筛选、连接与聚合。</p><ul><li>SELECT 执行顺序</li><li>JOIN 模型</li><li>子查询与 CTE</li></ul><button data-task="query">完成模块</button></article>
+        <article><span>MODULE 03</span><b>03</b><h3>索引与优化</h3><p>读懂 EXPLAIN，用证据找到真正的性能瓶颈。</p><ul><li>B+Tree 结构</li><li>联合索引</li><li>慢查询分析</li></ul><button data-task="index">完成模块</button></article>
+        <article><span>MODULE 04</span><b>04</b><h3>事务与并发</h3><p>理解隔离级别、锁和一致性之间的取舍。</p><ul><li>ACID</li><li>MVCC 与锁</li><li>死锁诊断</li></ul><button data-task="transaction">完成模块</button></article>
+      </div>
+    </section>
+    <footer><b>MySQL Query Lab</b><span>Query with intent. Optimize with evidence.</span><a href="#top">BACK TO TOP ↑</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
